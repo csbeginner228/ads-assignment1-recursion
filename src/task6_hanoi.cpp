@@ -1,13 +1,11 @@
-// Task 6: Tower of Hanoi.
 #include <iostream>
 using namespace std;
 
 typedef long long ll;
 ll callCount = 0, moveCount = 0;
-ll movesOfDisk[64];  // movesOfDisk[k] = how many times disk k moved
+ll movesOfDisk[64]; 
 bool printMoves = true;
 
-// Move n disks from 'from' to 'to' using 'via'. Disk number n is the biggest in this call.
 void hanoi(int n, char from, char to, char via) {
     callCount++;
     if (n == 0) return;
@@ -18,7 +16,6 @@ void hanoi(int n, char from, char to, char via) {
     hanoi(n - 1, via, to, from);
 }
 
-// Prints "disk k: moved X times" for k = n..1 recursively.
 void printStats(int k, int n) {
     if (k > n) return;
     printStats(k + 1, n);
