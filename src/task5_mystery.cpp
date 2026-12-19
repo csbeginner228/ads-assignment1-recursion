@@ -1,5 +1,3 @@
-// Task 5: only to CHECK your hand-written trace afterwards.
-// Do the paper trace first, then run this.
 #include <iostream>
 using namespace std;
 
