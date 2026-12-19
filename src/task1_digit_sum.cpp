@@ -1,9 +1,7 @@
-
 #include <iostream>
 using namespace std;
 
 long long callCount = 0;
-
 
 unsigned long long digitSum(unsigned long long n, unsigned long long base) {
     callCount++;
