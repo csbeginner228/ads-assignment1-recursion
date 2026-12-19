@@ -1,16 +1,14 @@
-// Task 3: a^n mod m, two recursive versions.
 #include <iostream>
 #include <stdexcept>
 using namespace std;
 
 typedef long long ll;
-const int MAX_DEPTH = 100000;  // protection for the slow version (see report)
+const int MAX_DEPTH = 100000; 
 
 ll callsSlow = 0, callsFast = 0;
 
 ll mulMod(ll x, ll y, ll m) { return (ll)((__int128)x * y % m); }
 
-// Version 1: a^n = a * a^(n-1). Depth = n, calls = n + 1.
 ll powSlow(ll a, ll n, ll m, int depth) {
     callsSlow++;
     if (depth > MAX_DEPTH) throw runtime_error("too deep");
@@ -18,7 +16,6 @@ ll powSlow(ll a, ll n, ll m, int depth) {
     return mulMod(a, powSlow(a, n - 1, m, depth + 1), m);
 }
 
-// Version 2: a^n = (a^(n/2))^2, times a if n is odd. Depth = log2(n) + 1.
 ll powFast(ll a, ll n, ll m) {
     callsFast++;
     if (n == 0) return 1 % m;
