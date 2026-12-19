@@ -1,4 +1,3 @@
-// Task 4: G(0)=p, G(1)=q, G(n)=G(n-1)+G(n-2), plain recursion without storing results.
 #include <iostream>
 using namespace std;
 
