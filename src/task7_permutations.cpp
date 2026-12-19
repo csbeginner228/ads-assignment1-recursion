@@ -1,5 +1,3 @@
-// Task 7 (variant v = 4): all permutations of a string.
-// Equal letters do not create duplicate results ("aab" -> aab aba baa).
 #include <iostream>
 #include <string>
 #include <vector>
@@ -10,8 +8,6 @@ ll callCount = 0, permutationCount = 0;
 
 void permute(const string& s, vector<bool>& used, string& current);
 
-// Tries the letter at index i (and then i+1, i+2, ...) as the next letter of 'current'.
-// 'seen' stops us from using the same letter twice at the same position.
 void tryFrom(const string& s, vector<bool>& used, string& current, int i, bool seen[256]) {
     callCount++;
     if (i == (int)s.size()) return;
@@ -27,7 +23,6 @@ void tryFrom(const string& s, vector<bool>& used, string& current, int i, bool s
     tryFrom(s, used, current, i + 1, seen);
 }
 
-// Builds all permutations. Base case: current has the same length as s.
 void permute(const string& s, vector<bool>& used, string& current) {
     callCount++;
     if (current.size() == s.size()) {
