@@ -1,18 +1,15 @@
-// Task 2: maximum of an array (recursive, divide and conquer so the depth is only log2(n)).
 #include <iostream>
 #include <vector>
 using namespace std;
 
 long long callCount = 0;
 
-// Reads a[lo..hi] recursively (no loops). Depth is log2(n), so huge arrays are safe.
 bool readRange(vector<long long>& a, int lo, int hi) {
     if (lo == hi) return (bool)(cin >> a[lo]);
     int mid = lo + (hi - lo) / 2;
     return readRange(a, lo, mid) && readRange(a, mid + 1, hi);
 }
 
-// Maximum of a[lo..hi]. Base case: one element.
 long long maxOf(const vector<long long>& a, int lo, int hi) {
     callCount++;
     if (lo == hi) return a[lo];
